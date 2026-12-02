@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [review/full, review/full-red]
+    branches: [review/cache-mode]
   pull_request:
   workflow_dispatch:
 # 520
@@ -25,6 +25,7 @@ jobs:
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    cache-mode: none
     strategy:
       fail-fast: false
       max-parallel: 2
