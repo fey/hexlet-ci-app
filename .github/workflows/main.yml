@@ -1,33 +1,21 @@
-name: Node CI
-
-on:
-  push:
-    branches:
-      - main
-  pull_request: null
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
-permissions: {}
-
+name: CI
+on: [push, pull_request, workflow_dispatch]
+env:
+  CHECK_LABEL: training
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    strategy:
-      matrix:
-        node-version: [ 26.x ]
-    permissions:
-      contents: read
-
+  inspect:
+    runs-on: ubuntu-26.04
+    env:
+      DEBUG: "1"
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
-      # BEGIN
-      # Set the project up, run the linter and run the tests.
-      # END
+      - name: Show workflow values
+        run: |
+          printf '%s\n' "$CHECK_LABEL"
+          printf '%s\n' "$GITHUB_WORKFLOW"
+          printf '%s\n' "$DEBUG"
+      - name: Show step value
+        env:
+          CHECK_LABEL: local-step
+        run: printf '%s\n' "$CHECK_LABEL"
+      - name: Show workflow value again
+        run: printf '%s\n' "$CHECK_LABEL"
